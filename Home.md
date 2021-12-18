@@ -41,5 +41,5 @@ Welcome to the databases wiki!
 ```sh
 {$and: [{founded_year: 2008}, {founded_month: 10} ]}
 {name: 1, founded_year: 1, founded_month: 1}
-{number_of_employees: 1}
+{Created_at: 1}
 ```
