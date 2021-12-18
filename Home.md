@@ -1,25 +1,29 @@
 Welcome to the databases wiki!
 
-Filter
+Filters
 
 ```sh
 {$and: [{year: {$gt:2012}}, {year: {$lt: 2019}} ]}
 {$and: [{year: {$gte:2012}}, {year: {$lte: 2019}} ]}
 {$or: [{name:"Greg Powell"}, {name:"Mercedes Tyler"}, {name: "John Bishop"}]}
 {name:"Intel"}
+{$or: [{class_id: {$eq:357}}, {class_id: {$eq: 57}} ]}
+{$or: [{class_id: 357}, {class_id: 57} ]}
 ```
 
-Project
+Projects
 
 ```sh
 {title: 1, year:1}
 {name: 1, email_address:1, twitter_username: 1}
+{_id: 1, class_id:1}
 ```
 
-Sort
+Sorts
 
 ```sh
 {year:-1}
 {date:1}
 {name}
+{class_id: -1}
 ```
