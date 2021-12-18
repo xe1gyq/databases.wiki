@@ -29,7 +29,7 @@ Welcome to the databases wiki!
 {class_id: -1}
 ```
 
-Exercises
+# Exercises
 
 ```sh
 {$and: [{number_of_employees: {$gte:50}}, {number_of_employees: {$lte: 1000}} ]}
