@@ -18,4 +18,5 @@ Sort
 
 ```sh
 {year:-1}
+{date:1}
 ```
