@@ -1,6 +1,6 @@
 Welcome to the databases wiki!
 
-Filters
+# Filters
 
 ```sh
 {$and: [{year: {$gt:2012}}, {year: {$lt: 2019}} ]}
@@ -12,7 +12,7 @@ Filters
 {$and: [{number_of_employees: {$gte:50}}, {number_of_employees: {$lte: 1000}} ]}
 ```
 
-Projects
+# Projects
 
 ```sh
 {title: 1, year:1}
@@ -20,7 +20,7 @@ Projects
 {_id: 1, class_id:1}
 ```
 
-Sorts
+# Sorts
 
 ```sh
 {year:-1}
@@ -28,6 +28,8 @@ Sorts
 {name}
 {class_id: -1}
 ```
+
+Exercises
 
 ```sh
 {$and: [{number_of_employees: {$gte:50}}, {number_of_employees: {$lte: 1000}} ]}
