@@ -31,6 +31,6 @@ Sorts
 
 ```sh
 {$and: [{number_of_employees: {$gte:50}}, {number_of_employees: {$lte: 1000}} ]}
-{name: 1}
+{name: 1, number_of_employees: 1}
 {number_of_employees: 1}
 ```
