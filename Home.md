@@ -9,6 +9,7 @@ Filters
 {name:"Intel"}
 {$or: [{class_id: {$eq:357}}, {class_id: {$eq: 57}} ]}
 {$or: [{class_id: 357}, {class_id: 57} ]}
+{$and: [{number_of_employees: {$gte:50}}, {number_of_employees: {$lte: 1000}} ]}
 ```
 
 Projects
@@ -26,4 +27,10 @@ Sorts
 {date:1}
 {name}
 {class_id: -1}
+```
+
+```sh
+{$and: [{number_of_employees: {$gte:50}}, {number_of_employees: {$lte: 1000}} ]}
+{name: 1}
+{number_of_employees: 1}
 ```
