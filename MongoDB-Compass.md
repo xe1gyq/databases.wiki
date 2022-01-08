@@ -1,6 +1,8 @@
 # MongoDB Compass
 
-## Queries
+## Session 01
+
+> Basic Queries
 
 ### Filters
 
@@ -47,4 +49,14 @@
 {$and: [{founded_year: 2008}, {founded_month: 10} ]}
 {name: 1, founded_year: 1, founded_month: 1}
 {Created_at: 1}
+```
+
+## Session 02
+
+### Filter
+
+```sh
+{transit: /metro/} # Exact match
+{transit: /metro/i} # Insensitive
+{email: /^m/} # Starts with m
 ```
