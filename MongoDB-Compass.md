@@ -60,4 +60,7 @@
 {transit: /metro/i} # Insensitive
 {email: /^m/} # Starts with m
 {email: /@cats.com$/} # Ends with cats.com
+{email: /on.es$/}
+{name: /.*y/i} # Any match before
+{name: /.*y.*/i} # Any match before and after
 ```
