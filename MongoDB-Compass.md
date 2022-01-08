@@ -195,3 +195,42 @@ $project
   airbnb_reviews: 1
 }
 ```
+
+```sh
+# Requires the PyMongo package.
+# https://api.mongodb.com/python/current
+
+client = MongoClient('mongodb+srv://xe1gyq:iamxe1gyq@cluster0.zkcb3.mongodb.net/test?authSource=admin&replicaSet=atlas-i8zs8f-shard-0&readPreference=primary&appname=MongoDB+Compass&ssl=true')
+result = client['sample_airbnb']['listingsAndReviews'].aggregate([
+    {
+        '$addFields': {
+            'airbnb_reviews': {
+                '$size': '$reviews'
+            }
+        }
+    }, {
+        '$match': {
+            'airbnb_reviews': {
+                '$lte': 5
+            }, 
+            'address.country_code': 'US', 
+            'amenities': {
+                '$in': [
+                    'Pool'
+                ]
+            }
+        }
+    }, {
+        '$limit': 10
+    }, {
+        '$sort': {
+            'airbnb_reviews': 1
+        }
+    }, {
+        '$project': {
+            'name': 1, 
+            'airbnb_reviews': 1
+        }
+    }
+])
+```
