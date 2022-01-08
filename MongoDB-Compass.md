@@ -95,22 +95,6 @@
 {$and: [{$or: [{price: {$lte: 100}, "address.country_code": "ES", "review_scores.review_scores_rating": {$gte: 80}, amenities: {$in: ["Internet","Wifi"]}, amenities: {$in: ["Heating", "Pool"]}}]}, {$or: [{price: {$lte: 100}, "address.country_code": "ES", "review_scores.review_scores_rating": {$gte: 80}, amenities: {$in: ["Internet","Wifi"]}, amenities: {$in: ["Heating", "Pool"]}}]}]}
 ```
 
-> LocacionesdeAirbnb que sean mayores que 100 y menores 130, no se permita fumar, tenga elevador y plancha y que este en mexico 
-
-```sh
-{{$and: [{price: {$gte: 100}}, {price: {$lte: 160}}]}, "address.country_code": "CA"}
-{house_rules: /no smoke/}
-{amenities: {$in: ["Elevator", "Iron"]}}
-{"address.country_code": "CA"}
-
-{$and: [{price:{$gt:100}},{price:{$lt:130}},{house_rules:/no smoking/i},{amenities:{$in:["Elevator"]}},{amenities:{$in:["Iron"]}},{"address.country_code":"CA"}]}
-
-{$and:[{price: {$gte: 100, $lte: 130}},{house_rules: /smoke.*/i},{amenities:{$in:["iron","Elevator"]}},{"address.country_code": "CA"} ]} 
-
-{$and: [{price: {$gte: 100}}, {price: {$lte: 160}}]}, "address.country_code": "ES", "review_scores.review_scores_rating": {$gte: 80}, amenities: {$in: ["Internet","Wifi"]}, amenities: {$in: ["Heating", "Pool"]}}
-```
-
-
 ### Exercises
 
 #### 01
@@ -120,4 +104,23 @@
 {house_rules: /banned party/i}
 {$or: [{house_rules: /no par.*/i}, {house_rules: /no fiest.*/i}, {house_rules: /no pet.*/i}]}
 {$and: [{house_rules: /no par.*/i}, {house_rules: /no pet.*/i}]}
+```
+
+#### 02
+
+> LocacionesdeAirbnb que sean mayores que 100 y menores 130, no se permita fumar, tenga elevador y plancha y que este en mexico 
+
+```sh
+{$and: [{price: {$gte: 100}}, {price: {$lte: 160}}]}
+{house_rules: /no smoke/}
+{amenities: {$in: ["Elevator", "Iron"]}}
+{"address.country_code": "CA"}
+
+{$and: [{price:{$gt:100}},{price:{$lt:130}},{house_rules:/no smoking/i},{amenities:{$in:["Elevator"]}},{amenities:{$in:["Iron"]}},{"address.country_code":"CA"}]}
+
+{$and:[{price: {$gte: 100, $lte: 130}},{house_rules: /smoke.*/i},{amenities:{$in:["iron","Elevator"]}},{"address.country_code": "CA"} ]} 
+```
+
+```sh
+{$or: [{$and: [{price: {$gte: 100}}, {price: {$lte: 160}}]}, {house_rules: /no smoke/}, {amenities: {$in: ["Elevator", "Iron"]}}, {"address.country_code": "CA"}]}
 ```
