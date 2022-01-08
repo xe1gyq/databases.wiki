@@ -12,7 +12,7 @@
 ## Queries
 
 ```sh
->>> collection = db['sample_mflix']
+>>> db = client['sample_mflix']
 >>> db.list_collection_names()
 [u'users', u'comments', u'movies', u'theaters', u'sessions']
 ```
