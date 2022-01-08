@@ -95,6 +95,41 @@
 {$and: [{$or: [{price: {$lte: 100}, "address.country_code": "ES", "review_scores.review_scores_rating": {$gte: 80}, amenities: {$in: ["Internet","Wifi"]}, amenities: {$in: ["Heating", "Pool"]}}]}, {$or: [{price: {$lte: 100}, "address.country_code": "ES", "review_scores.review_scores_rating": {$gte: 80}, amenities: {$in: ["Internet","Wifi"]}, amenities: {$in: ["Heating", "Pool"]}}]}]}
 ```
 
+### Aggregations
+
+$addField
+
+```sh
+{
+  airbnb_amenities: {$size: "$amenities"}
+}
+
+{
+  airbnb_amenities: {$size: "$amenities"},
+  airbnd_reviews: {$size: "$reviews"}
+}
+```
+
+$projects
+
+```sh
+{
+  name: 1
+}
+```
+
+$sort
+
+```sh
+{
+  airbnb_amenities: -1
+}
+
+{
+  airbnd_reviews: -1,
+}
+```
+
 ### Exercises
 
 #### 01
@@ -123,4 +158,40 @@
 
 ```sh
 {$or: [{$and: [{price: {$gte: 100}}, {price: {$lte: 160}}]}, {house_rules: /no smoke/}, {amenities: {$in: ["Elevator", "Iron"]}}, {"address.country_code": "CA"}]}
+```
+
+#### 03
+
+> Publicaciones de Airbnb que tienen Wifi o Internet y el numero de reviews acomodados descendiente 
+
+$addFields
+
+```sh
+{
+  airbnb_reviews: {$size: "$reviews"}
+}
+```
+
+$match
+```sh
+{
+  amenities: {$in:["Wifi","Internet"]}
+}
+```
+
+$sort
+
+```sh
+{
+  airbnb_reviews: -1
+}
+```
+
+$project
+
+```sh
+{
+  name: 1,
+  airbnb_reviews: 1
+}
 ```
