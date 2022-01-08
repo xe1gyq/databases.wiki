@@ -59,4 +59,5 @@
 {transit: /metro/} # Exact match
 {transit: /metro/i} # Insensitive
 {email: /^m/} # Starts with m
+{email: /@cats.com$/} # Ends with cats.com
 ```
