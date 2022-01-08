@@ -103,7 +103,9 @@
 {amenities: {$in: ["Elevator", "Iron"]}}
 {"address.country_code": "CA"}
 
-{$and: [{price:{$gt:100}},{price:{$lt:130}},{house_rules:/no smoking/i},{amenities:{$in:["Elevator"]}},{amenities:{$in:["Iron"]}},{"address.country_code":"CA"}]} 
+{$and: [{price:{$gt:100}},{price:{$lt:130}},{house_rules:/no smoking/i},{amenities:{$in:["Elevator"]}},{amenities:{$in:["Iron"]}},{"address.country_code":"CA"}]}
+
+{$and:[{price: {$gte: 100, $lte: 130}},{house_rules: /smoke.*/i},{amenities:{$in:["iron","Elevator"]}},{"address.country_code": "CA"} ]} 
 
 {$and: [{price: {$gte: 100}}, {price: {$lte: 160}}]}, "address.country_code": "ES", "review_scores.review_scores_rating": {$gte: 80}, amenities: {$in: ["Internet","Wifi"]}, amenities: {$in: ["Heating", "Pool"]}}
 ```
