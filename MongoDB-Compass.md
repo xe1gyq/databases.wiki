@@ -33,9 +33,9 @@
 {class_id: -1}
 ```
 
-## Exercises
+### Exercises
 
-### First
+#### First
 
 ```sh
 {$and: [{number_of_employees: {$gte:50}}, {number_of_employees: {$lte: 1000}} ]}
@@ -43,7 +43,7 @@
 {number_of_employees: 1}
 ```
 
-### Second
+#### Second
 
 ```sh
 {$and: [{founded_year: 2008}, {founded_month: 10} ]}
@@ -63,4 +63,15 @@
 {email: /on.es$/}
 {name: /.*y/i} # Any match before
 {name: /.*y.*/i} # Any match before and after
+```
+
+### Exercises
+
+#### First
+
+```sh
+{house_rules: /no part.*/i}
+{house_rules: /banned party/i}
+{$or: [{house_rules: /no par.*/i}, {house_rules: /no fiest.*/i}, {house_rules: /no pet.*/i}]}
+{$and: [{house_rules: /no par.*/i}, {house_rules: /no pet.*/i}]}
 ```
