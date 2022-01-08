@@ -1,6 +1,8 @@
 # MongoDB Compass
 
-# Filters
+## Queries
+
+### Filters
 
 ```sh
 {$and: [{year: {$gt:2012}}, {year: {$lt: 2019}} ]}
@@ -12,7 +14,7 @@
 {$and: [{number_of_employees: {$gte:50}}, {number_of_employees: {$lte: 1000}} ]}
 ```
 
-# Projects
+### Projects
 
 ```sh
 {title: 1, year:1}
@@ -20,7 +22,7 @@
 {_id: 1, class_id:1}
 ```
 
-# Sorts
+### Sorts
 
 ```sh
 {year:-1}
@@ -29,7 +31,9 @@
 {class_id: -1}
 ```
 
-# Exercises
+## Exercises
+
+### First
 
 ```sh
 {$and: [{number_of_employees: {$gte:50}}, {number_of_employees: {$lte: 1000}} ]}
@@ -37,6 +41,7 @@
 {number_of_employees: 1}
 ```
 
+### Second
 
 ```sh
 {$and: [{founded_year: 2008}, {founded_month: 10} ]}
