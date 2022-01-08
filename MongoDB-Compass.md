@@ -35,7 +35,7 @@
 
 ### Exercises
 
-#### First
+#### 01
 
 ```sh
 {$and: [{number_of_employees: {$gte:50}}, {number_of_employees: {$lte: 1000}} ]}
@@ -43,7 +43,7 @@
 {number_of_employees: 1}
 ```
 
-#### Second
+#### 02
 
 ```sh
 {$and: [{founded_year: 2008}, {founded_month: 10} ]}
@@ -65,9 +65,31 @@
 {name: /.*y.*/i} # Any match before and after
 ```
 
+```sh
+{$or: [{"address.country_code": /ca.*/i}, {"address.country_code": /mx*/i}]}
+{$or: [{"address.country_code": /mx/}, {"address.location.type": /point/}]}
+{amenities: {$in: ['Kitchen']}}
+{amenities: {$in: ["Kitchen","Wifi","Elevator"]}}
+{amenities: {$in: ["Kitchen","Wifi",{$regex}]}}
+{amenities: /elevator/i}
+```
+
+```sh
+{price: {$lte: 100}, "address.country_code": "ES"}
+{price: {$lte: 100}, "address.country_code": "ES", "review_scores.review_scores_rating": {$gte: 80}, amenities: {$in: ["Internet","Wifi"]}}
+{price: {$lte: 100}, "address.country_code": "ES", "review_scores.review_scores_rating": {$gte: 80}, amenities: {$in: ["Internet","Wifi"]}, amenities: {$in: ["Heating"]}}
+{price: {$lte: 100}, "address.country_code": "ES", "review_scores.review_scores_rating": {$gte: 80}, amenities: {$in: ["Internet","Wifi"]}, amenities: {$in: ["Heating"]}, amenities: {$in: ["Pool"]}}
+{price: {$lte: 100}, "address.country_code": "ES", "review_scores.review_scores_rating": {$gte: 80}, amenities: {$in: ["Internet","Wifi"]}, amenities: {$in: ["Heating", "Pool"]}}
+```
+
+```sh
+{price: 1, address: 1}
+{price: 1, address: 1, review_scores: 1, amenities: 1}
+```
+
 ### Exercises
 
-#### First
+#### 01
 
 ```sh
 {house_rules: /no part.*/i}
