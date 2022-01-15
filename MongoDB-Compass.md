@@ -68,6 +68,43 @@ $sort
   _id: -1
 }
 ```
+
+### 03
+
+> Costo promedio por cama de las publicaciones por pais
+
+```sh
+$match
+{
+  property_type: "House",
+  beds: {$gte: 1}
+}
+
+$addFields
+{
+  pricebeds: {$divide:["$price","$beds"]}
+}
+
+$group
+{
+  _id: {$year: "$first_review"},
+  posts: {
+    $sum: 1
+  },
+  sumpricebeds: {$sum: "$pricebeds"}
+}
+
+$addFields
+{
+  avg_price_beds: {$divide: ["$sumpricebeds", "$posts"]}
+}
+
+$sort
+{
+  _id: -1
+}
+```
+
 ## Session 03
 
 ### Filter
