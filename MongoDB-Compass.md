@@ -169,6 +169,30 @@ $project
 }
 ```
 
+### 06
+
+> De la coleccion comments agregar la contrasena de la coleccion users. 
+
+```sh
+$lookup
+{
+  from: 'users',
+  localField: 'name',
+  foreignField: 'name',
+  as: 'this_user'
+}
+
+$addFields
+{
+  selected_user: {$arrayElemAt: ["$this_user", 0]}
+}
+
+$addFields
+{
+  this_user_password: "$selected_user.password"
+}
+```
+
 ## Session 03
 
 ### Filter
