@@ -1,57 +1,35 @@
 # MongoDB Compass
 
-## Session 01
-
-> Basic Queries
-
-### Filters
+## Session 04
 
 ```sh
-{$and: [{year: {$gt:2012}}, {year: {$lt: 2019}} ]}
-{$and: [{year: {$gte:2012}}, {year: {$lte: 2019}} ]}
-{$or: [{name:"Greg Powell"}, {name:"Mercedes Tyler"}, {name: "John Bishop"}]}
-{name:"Intel"}
-{$or: [{class_id: {$eq:357}}, {class_id: {$eq: 57}} ]}
-{$or: [{class_id: 357}, {class_id: 57} ]}
-{$and: [{number_of_employees: {$gte:50}}, {number_of_employees: {$lte: 1000}} ]}
+{ promedio: {$avg: calificacion} }
 ```
-
-### Projects
 
 ```sh
-{title: 1, year:1}
-{name: 1, email_address:1, twitter_username: 1}
-{_id: 1, class_id:1}
+$match
+{
+  property_type: "House",
+  bedrooms: {$gte: 1}
+}
+
+$addFields
+{
+  pricebedroom: {$divide:["$price","$bedrooms"]}
+}
+
+$group
+{
+  _id: null,
+  posts: {
+    $sum: 1
+  },
+  sumpricebedroom: {$sum: "$pricebedroom"}
+}
+
 ```
 
-### Sorts
-
-```sh
-{year:-1}
-{date:1}
-{name}
-{class_id: -1}
-```
-
-### Exercises
-
-#### 01
-
-```sh
-{$and: [{number_of_employees: {$gte:50}}, {number_of_employees: {$lte: 1000}} ]}
-{name: 1, number_of_employees: 1}
-{number_of_employees: 1}
-```
-
-#### 02
-
-```sh
-{$and: [{founded_year: 2008}, {founded_month: 10} ]}
-{name: 1, founded_year: 1, founded_month: 1}
-{Created_at: 1}
-```
-
-## Session 02
+## Session 03
 
 ### Filter
 
@@ -233,4 +211,55 @@ result = client['sample_airbnb']['listingsAndReviews'].aggregate([
         }
     }
 ])
+```
+
+## Session 02
+
+> Basic Queries
+
+### Filters
+
+```sh
+{$and: [{year: {$gt:2012}}, {year: {$lt: 2019}} ]}
+{$and: [{year: {$gte:2012}}, {year: {$lte: 2019}} ]}
+{$or: [{name:"Greg Powell"}, {name:"Mercedes Tyler"}, {name: "John Bishop"}]}
+{name:"Intel"}
+{$or: [{class_id: {$eq:357}}, {class_id: {$eq: 57}} ]}
+{$or: [{class_id: 357}, {class_id: 57} ]}
+{$and: [{number_of_employees: {$gte:50}}, {number_of_employees: {$lte: 1000}} ]}
+```
+
+### Projects
+
+```sh
+{title: 1, year:1}
+{name: 1, email_address:1, twitter_username: 1}
+{_id: 1, class_id:1}
+```
+
+### Sorts
+
+```sh
+{year:-1}
+{date:1}
+{name}
+{class_id: -1}
+```
+
+### Exercises
+
+#### 01
+
+```sh
+{$and: [{number_of_employees: {$gte:50}}, {number_of_employees: {$lte: 1000}} ]}
+{name: 1, number_of_employees: 1}
+{number_of_employees: 1}
+```
+
+#### 02
+
+```sh
+{$and: [{founded_year: 2008}, {founded_month: 10} ]}
+{name: 1, founded_year: 1, founded_month: 1}
+{Created_at: 1}
 ```
