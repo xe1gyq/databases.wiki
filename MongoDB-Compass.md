@@ -194,6 +194,30 @@ $addFields
 }
 ```
 
+### 07
+
+2 pipelines:
+
+- listingsAndReviews
+- listingsAndReviewsXe1gyq
+
+# listingsAndReviews
+
+```sh
+$addFields
+{
+  year: {$year: "$first_review"}
+}
+
+$lookup
+{
+  from: 'listingsAndReviewsXe1gyq',
+  localField: 'year',
+  foreignField: '_id',
+  as: 'per_year'
+}
+```
+
 ## Session 03
 
 ### Filter
