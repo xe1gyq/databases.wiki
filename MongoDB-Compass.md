@@ -172,6 +172,7 @@ $project
 ### 06
 
 > De la coleccion comments agregar la contrasena de la coleccion users. 
+> Todos los creditos a @Carlos Guillermo
 
 ```sh
 $lookup
