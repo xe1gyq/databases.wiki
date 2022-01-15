@@ -217,6 +217,10 @@ $lookup
   as: 'per_year'
 }
 ```
+### 08
+
+> Crear una vista (nueva coleccion) desde un pipeline que ya tengan guardado en mflix o airbnb. 
+
 
 ## Session 03
 
