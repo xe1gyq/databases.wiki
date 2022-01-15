@@ -55,7 +55,9 @@ $group
   posts: {
     $sum: 1
   },
-  sumpricebedroom: {$sum: "$pricebedroom"}
+  sumpricebedroom: {$sum: "$pricebedroom"},
+  maxprice: {$max: "$pricebedroom"},
+  minprice: {$min: "$pricebedroom"}
 }
 
 $addFields
@@ -125,7 +127,36 @@ $sort
 
 $match
 {
+  movies_per_year: {$gte: 10}
+}
+
+$match
+{
   _id: 1975
+}
+```
+
+### 05
+
+@ Comments
+
+```sh
+$lookup
+{
+  from: 'movies',
+  localField: 'movie_id',
+  foreignField: '_id',
+  as: 'commented_movie'
+}
+
+$addFields
+{
+  selected_movie: {$arrayElemAt: ["$commented_movie", 0]}
+}
+
+$addFields
+{
+  movie_title: "$selected_movie.title"
 }
 ```
 
