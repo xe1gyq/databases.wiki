@@ -105,6 +105,25 @@ $sort
 }
 ```
 
+### 04
+
+> Cuantas peliculas hay por anio...
+
+```sh
+$group
+{
+  _id: "$year",
+  title: {
+    $sum: 1
+  },
+}
+
+$sort
+{
+  _id: -1
+}
+```
+
 ## Session 03
 
 ### Filter
