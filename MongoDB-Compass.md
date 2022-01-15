@@ -2,6 +2,8 @@
 
 ## Session 04
 
+### 01
+
 ```sh
 { promedio: {$avg: calificacion} }
 ```
@@ -27,8 +29,45 @@ $group
   sumpricebedroom: {$sum: "$pricebedroom"}
 }
 
+$addFields
+{
+  avg_price_bedroom: {$divide: ["$sumpricebedroom", "$posts"]}
+}
 ```
 
+### 02
+
+```sh
+$match
+{
+  property_type: "House",
+  bedrooms: {$gte: 1}
+}
+
+$addFields
+{
+  pricebedroom: {$divide:["$price","$bedrooms"]}
+}
+
+$group
+{
+  _id: {$year: "$first_review"},
+  posts: {
+    $sum: 1
+  },
+  sumpricebedroom: {$sum: "$pricebedroom"}
+}
+
+$addFields
+{
+  avg_price_bedroom: {$divide: ["$sumpricebedroom", "$posts"]}
+}
+
+$sort
+{
+  _id: -1
+}
+```
 ## Session 03
 
 ### Filter
