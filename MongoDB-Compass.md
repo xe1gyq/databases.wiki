@@ -113,7 +113,7 @@ $sort
 $group
 {
   _id: "$year",
-  title: {
+  movies_per_year: {
     $sum: 1
   },
 }
@@ -121,6 +121,11 @@ $group
 $sort
 {
   _id: -1
+}
+
+$match
+{
+  _id: 1975
 }
 ```
 
