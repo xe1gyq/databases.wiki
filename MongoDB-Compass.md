@@ -138,6 +138,8 @@ $match
 
 ### 05
 
+> Bedu Session 04 Lookup 01
+
 @ Comments
 
 ```sh
@@ -157,6 +159,13 @@ $addFields
 $addFields
 {
   movie_title: "$selected_movie.title"
+}
+
+$project
+{
+  name: 1,
+  "selected_movie.title": 1,
+  movie_title: 1
 }
 ```
 
