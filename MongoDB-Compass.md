@@ -87,7 +87,7 @@ $addFields
 
 $group
 {
-  _id: {$year: "$first_review"},
+  _id: "$address.country_code",
   posts: {
     $sum: 1
   },
