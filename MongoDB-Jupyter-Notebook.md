@@ -16,14 +16,12 @@ from pymongo import MongoClient
 ```
 
 ```sh
-client = MongoClient('mongodb+srv://xe1gyq:iamxe1gyq@cluster0.zkcb3.mongodb.net/test?authSource=admin&replicaSet=atlas-i8zs8f-shard-0&readPreference=primary&appname=MongoDB%20Compass&ssl=true', 27017)
-database_name = 'sample_mflix'
-collection_name = 'movies'
+client = MongoClient('mongodb+srv://xe1gyq:iamxe1gyq@cluster0.zkcb3.mongodb.net/test?authSource=admin&replicaSet=atlas-i8zs8f-shard-0&readPreference=primary&appname=MongoDB%20Compass&ssl=true')
 ```
 
 ```sh
-db = client[database_name]
-collection = db.collection_name
+db = client.sample_mflix
+collection = db.movies
 data = pd.DataFrame(list(collection.find()))
 ```
 
