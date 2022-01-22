@@ -1,5 +1,19 @@
 # MongoDB Compass
 
+## Session 05
+
+```sh
+
+
+$group
+{
+  _id: null,
+  average: {
+    $avg: "$Cases"
+  }
+}
+```
+
 ## Session 04
 
 ### 01
