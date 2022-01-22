@@ -32,6 +32,9 @@ $group
     $avg: "$Deaths"
   }
 }
+
+$limit
+5
 ```
 
 ## Session 04
