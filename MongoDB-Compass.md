@@ -10,11 +10,26 @@ $match
   Country: {$in: [/^((?!Grand Total).)*$/]}
 }
 
+$sort
+{
+  Deaths: 1,
+  "Update Time": -1
+}
+
+$sort
+{
+  Cases: 1,
+  "Update Time": -1
+}
+
 $group
 {
   _id: null,
-  average: {
+  average_cases: {
     $avg: "$Cases"
+  },
+  average_deaths: {
+    $avg: "$Deaths"
   }
 }
 ```
