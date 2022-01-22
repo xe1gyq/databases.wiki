@@ -1,5 +1,7 @@
 # MongoDB Jupyter Notebook
 
+> https://jupyter.org/try
+
 ```sh
 !!/srv/conda/envs/notebook/bin/python -m pip install "pymongo[srv]"
 !!python3 -m pip install pymongo[srv]
