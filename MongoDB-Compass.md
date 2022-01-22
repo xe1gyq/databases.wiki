@@ -2,8 +2,13 @@
 
 ## Session 05
 
-```sh
+> - https://stackoverflow.com/questions/406230/regular-expression-to-match-a-line-that-doesnt-contain-a-word
 
+```sh
+$match
+{
+  Country: {$in: [/^((?!Grand Total).)*$/]}
+}
 
 $group
 {
