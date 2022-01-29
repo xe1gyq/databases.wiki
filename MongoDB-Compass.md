@@ -2,7 +2,7 @@
 
 ## Session 06
 
-> - Cuántos Pokémon hay por cada type_1
+> Cuántos Pokémon hay por cada type_1
 
 ```sh
 $group
@@ -24,7 +24,7 @@ $match
 }
 ```
 
-> - Cuáles pokemon tienen una "z" en su nombre en inglés
+> Cuáles pokemon tienen una "z" en su nombre en inglés
 
 ```sh
 {
@@ -32,7 +32,7 @@ $match
 }
 ```
 
-> - Cuántos pokemon tienen una "z" en su nombre en francés
+> Cuántos pokemon tienen una "z" en su nombre en francés
 
 ```sh
 $match
@@ -66,6 +66,52 @@ $project
 
 $count
 'fr_name'
+```
+
+> El curso más caro de Canva
+
+```sh
+$match
+{
+  title: {$in: [/canva/i]}
+}
+
+$sort
+{
+  price: 1
+}
+```
+
+> El promedio de suscriptores de los que son de paga
+
+```sh
+$match
+{$or: [{"Is Paid":"True"}, {"Is Paid":"Yes"}, {isPaid: "True"}, {isPaid: "Yes"}]}
+
+$addFields
+{
+  numSubscribers_int: { $toInt: "$numSubscribers" }
+}
+
+$group
+{
+  _id: null,
+  average_users: {
+    $avg: "$numSubscribers_int"
+  }
+}
+```
+
+> Cuando reviews hay por año
+
+```sh
+$group
+{
+  _id: {$year: "$publishedTime"},
+  reviews: {
+    $sum: "$numReviews"
+  }
+}
 ```
 
 ## Session 05
