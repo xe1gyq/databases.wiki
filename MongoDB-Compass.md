@@ -27,14 +27,47 @@ $match
 > - Cuáles pokemon tienen una "z" en su nombre en inglés
 
 ```sh
-
+{
+  en_name: {$in: [/z/i]}
+}
 ```
 
 > - Cuántos pokemon tienen una "z" en su nombre en francés
 
 ```sh
+$match
+{
+  fr_name: {$in: [/z/i]}
+}
 
+$group
+{
+  _id: "$fr_name",
+  count: {
+    $sum: 1
+  }
+}
+
+$count
+'count'
 ```
+
+```sh
+$match
+{
+  fr_name: {$in: [/z/i]}
+}
+
+$project
+{
+  type_2: 1,
+  fr_name: 1,
+}
+
+$count
+'fr_name'
+```
+
 ## Session 05
 
 > - https://stackoverflow.com/questions/406230/regular-expression-to-match-a-line-that-doesnt-contain-a-word
