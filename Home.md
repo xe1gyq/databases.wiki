@@ -1,8 +1,14 @@
 Welcome to the databases wiki!
 
+# MongoDB
+
 * [MongoDB Compass](https://github.com/xe1gyq/databases/wiki/MongoDB-Compass)
 * [MongoDB PyMongo](https://github.com/xe1gyq/databases/wiki/MongoDB-PyMongo)
 * [MongoDB Jupyter Notebook](https://github.com/xe1gyq/databases/wiki/MongoDB-Jupyter-Notebook)
+
+# MySQL
+
+* [Instalacion de Base de Datos MySQL y DBeaver](https://bedu.org/blog/tecnologia/instalacion-base-de-datos)
 
 # References
 
