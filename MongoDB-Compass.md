@@ -1,5 +1,40 @@
 # MongoDB Compass
 
+## Session 06
+
+> - Cuántos Pokémon hay por cada type_1
+
+```sh
+$group
+{
+  _id: "$type_1",
+  count: {
+    $sum: 1
+  }
+}
+
+$sort
+{
+  count: -1
+}
+
+$match
+{
+  _id: "Grass"
+}
+```
+
+> - Cuáles pokemon tienen una "z" en su nombre en inglés
+
+```sh
+
+```
+
+> - Cuántos pokemon tienen una "z" en su nombre en francés
+
+```sh
+
+```
 ## Session 05
 
 > - https://stackoverflow.com/questions/406230/regular-expression-to-match-a-line-that-doesnt-contain-a-word
